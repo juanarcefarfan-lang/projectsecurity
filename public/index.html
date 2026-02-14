@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureTrack - Mantenimiento de Seguridad Electrónica</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header class="header">
+  <div>
+    <h1>SecureTrack</h1>
+    <div class="subtitle">Sistema de Mantenimiento - Seguridad Electrónica</div>
+  </div>
+  <nav class="nav">
+    <button class="active" data-section="dashboard">Dashboard</button>
+    <button data-section="orders">Órdenes</button>
+    <button data-section="clients">Clientes</button>
+    <button data-section="equipment">Equipos</button>
+    <button data-section="technicians">Técnicos</button>
+  </nav>
+</header>
+
+<main class="main">
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="section active">
+    <div class="stats-grid" id="stats-grid"></div>
+    <div class="card">
+      <h2>Órdenes Recientes</h2>
+      <div class="table-wrapper">
+        <table><thead>
+          <tr><th>N° Orden</th><th>Cliente</th><th>Equipo</th><th>Tipo</th><th>Prioridad</th><th>Estado</th><th>Técnico</th><th>Fecha</th></tr>
+        </thead><tbody id="recent-orders"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDERS -->
+  <div id="orders" class="section">
+    <div class="card">
+      <h2>
+        Órdenes de Mantenimiento
+        <button class="btn btn-primary" onclick="showOrderForm()">+ Nueva Orden</button>
+      </h2>
+      <div class="filters">
+        <select id="filter-type" onchange="loadOrders()">
+          <option value="">Todos los tipos</option>
+          <option value="preventivo">Preventivo</option>
+          <option value="correctivo">Correctivo</option>
+        </select>
+        <select id="filter-status" onchange="loadOrders()">
+          <option value="">Todos los estados</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="en_progreso">En Progreso</option>
+          <option value="completado">Completado</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </div>
+      <div class="table-wrapper">
+        <table><thead>
+          <tr><th>N° Orden</th><th>Cliente</th><th>Equipo</th><th>Tipo</th><th>Prioridad</th><th>Estado</th><th>Técnico</th><th>Programado</th><th>Acciones</th></tr>
+        </thead><tbody id="orders-table"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIENTS -->
+  <div id="clients" class="section">
+    <div class="card">
+      <h2>
+        Clientes
+        <button class="btn btn-primary" onclick="showClientForm()">+ Nuevo Cliente</button>
+      </h2>
+      <div class="table-wrapper">
+        <table><thead>
+          <tr><th>Nombre</th><th>Dirección</th><th>Teléfono</th><th>Contacto</th><th>Acciones</th></tr>
+        </thead><tbody id="clients-table"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- EQUIPMENT -->
+  <div id="equipment" class="section">
+    <div class="card">
+      <h2>
+        Equipos
+        <button class="btn btn-primary" onclick="showEquipmentForm()">+ Nuevo Equipo</button>
+      </h2>
+      <div class="filters">
+        <select id="filter-equipment-client" onchange="loadEquipment()">
+          <option value="">Todos los clientes</option>
+        </select>
+      </div>
+      <div class="table-wrapper">
+        <table><thead>
+          <tr><th>Tipo</th><th>Marca</th><th>Modelo</th><th>Serie</th><th>Cliente</th><th>Ubicación</th><th>Estado</th><th>Acciones</th></tr>
+        </thead><tbody id="equipment-table"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECHNICIANS -->
+  <div id="technicians" class="section">
+    <div class="card">
+      <h2>
+        Técnicos
+        <button class="btn btn-primary" onclick="showTechnicianForm()">+ Nuevo Técnico</button>
+      </h2>
+      <div class="table-wrapper">
+        <table><thead>
+          <tr><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Especialidad</th><th>Acciones</th></tr>
+        </thead><tbody id="technicians-table"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

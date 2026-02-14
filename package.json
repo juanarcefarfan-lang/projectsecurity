@@ -1,0 +1,14 @@
+{
+  "name": "security-maintenance-app",
+  "version": "1.0.0",
+  "description": "Aplicación para registro de mantenimiento preventivo y correctivo de seguridad electrónica",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node db/init.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.0"
+  }
+}
